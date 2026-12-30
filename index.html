@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>سَكينة | Sakinah</title>
+
+    <meta name="description"
+        content="سَكينة، رفيقك في الذكر. مساحة هادئة للأذكار والتسبيح ومتابعة إنجازاتك اليومية.">
+
+    <meta name="theme-color" content="#f8f7f1">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="brand">
+            <div>
+                <h1>سَكينة | Sakinah</h1>
+                <p>رفيقك في الذكر</p>
+            </div>
+        </div>
+
+        <button class="profile-button" id="profileButton">
+            حسابي
+        </button>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- HOME PAGE -->
+
+        <section class="app-page" id="homePage">
+
+            <section class="welcome-section">
+
+                <p class="welcome-small">
+                    السلام عليكم ورحمة الله وبركاته
+                </p>
+
+                <h2>أهلاً بك في سَكينة</h2>
+
+                <p class="welcome-description">
+                    اجعل لسانك رطباً بذكر الله
+                </p>
+
+            </section>
+
+
+            <section class="quick-section">
+
+                <div class="section-heading">
+                    <h2>رحلتك مع الذكر</h2>
+                </div>
+
+                <div class="quick-grid">
+
+                    <button class="quick-card" data-page="azkar">
+                        <span>۞</span>
+                        <strong>الأذكار</strong>
+                        <small>أذكارك اليومية</small>
+                    </button>
+
+                    <button class="quick-card" data-page="tasbeeh">
+                        <span>◉</span>
+                        <strong>المسبحة</strong>
+                        <small>سبّح واستغفر</small>
+                    </button>
+
+                    <button class="quick-card" data-page="calendar">
+                        <span>▦</span>
+                        <strong>التقويم</strong>
+                        <small>تابع إنجازاتك</small>
+                    </button>
+
+                    <button class="quick-card" data-page="favorites">
+                        <span>♡</span>
+                        <strong>المفضلة</strong>
+                        <small>أذكارك المختارة</small>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-section">
+
+                <div class="section-heading">
+                    <h2>إنجازك في رحلتك مع سَكينة</h2>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span class="stat-icon">☘</span>
+                        <p>إنجاز اليوم</p>
+                        <h3 id="dailyTotal">0</h3>
+                        <small>ذِكر اليوم</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">✧</span>
+                        <p>إنجازك الإجمالي</p>
+                        <h3 id="totalCount">0</h3>
+                        <small>منذ بداية رحلتك</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DAILY MESSAGE -->
+
+            <section class="daily-message">
+
+                <span>❝</span>
+
+                <p>
+                    أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ
+                </p>
+
+                <small>سورة الرعد - الآية 28</small>
+
+            </section>
+
+        </section>
+
+
+        <!-- AZKAR PAGE -->
+
+        <section class="app-page" id="azkarPage" hidden>
+
+            <div class="section-heading">
+                <h2>الأذكار</h2>
+            </div>
+
+            <p class="welcome-description">
+                اختر القسم الذي ترغب في زيارته
+            </p>
+
+
+            <div class="azkar-categories" id="libraryGrid">
+
+                <button class="category-button" data-category="morning">
+                    <span>☀</span>
+                    <strong>أذكار الصباح</strong>
+                </button>
+
+                <button class="category-button" data-category="evening">
+                    <span>☾</span>
+                    <strong>أذكار المساء</strong>
+                </button>
+
+                <button class="category-button" data-category="prayer">
+                    <span>۞</span>
+                    <strong>أذكار بعد الصلاة</strong>
+                </button>
+
+                <button class="category-button" data-category="sleep">
+                    <span>✧</span>
+                    <strong>أذكار النوم</strong>
+                </button>
+
+                <button class="category-button" data-category="waking">
+                    <span>☼</span>
+                    <strong>أذكار الاستيقاظ</strong>
+                </button>
+
+                <button class="category-button" data-category="general">
+                    <span>◉</span>
+                    <strong>الأذكار العامة</strong>
+                </button>
+
+                <button class="category-button" data-category="quran">
+                    <span>۝</span>
+                    <strong>الأدعية القرآنية</strong>
+                </button>
+
+                <button class="category-button" data-category="favorites">
+                    <span>♡</span>
+                    <strong>المفضلة</strong>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- AZKAR COLLECTION PAGE -->
+
+        <section class="app-page" id="azkarCollectionPage" hidden>
+
+            <button class="back-button" id="backToLibrary">
+                <span>→</span>
+                الرجوع إلى الأذكار
+            </button>
+
+            <div class="section-heading">
+                <h2 id="collectionTitle">أذكار الصباح</h2>
+            </div>
+
+            <p class="welcome-description" id="collectionDescription">
+                اجعل بداية يومك عامرة بذكر الله
+            </p>
+
+            <div id="azkarList" class="azkar-list">
+
+                <div class="empty-state">
+                    <span>۞</span>
+                    <p>جاري تجهيز الأذكار...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASBEEH PAGE -->
+
+        <section class="app-page" id="tasbeehPage" hidden>
+
+            <div class="section-heading">
+                <h2>المسبحة الإلكترونية</h2>
+            </div>
+
+            <p class="welcome-description">
+                اجعل لسانك رطبًا بذكر الله
+            </p>
+
+            <div class="tasbeeh-container">
+
+                <div class="tasbeeh-select">
+
+                    <label for="dhikrSelect">
+                        اختر الذكر
+                    </label>
+
+                    <select id="dhikrSelect">
+
+                        <option value="سُبْحَانَ اللَّهِ">
+                            سُبْحَانَ اللَّهِ
+                        </option>
+
+                        <option value="الْحَمْدُ لِلَّهِ">
+                            الْحَمْدُ لِلَّهِ
+                        </option>
+
+                        <option value="اللَّهُ أَكْبَرُ">
+                            اللَّهُ أَكْبَرُ
+                        </option>
+
+                        <option value="أَسْتَغْفِرُ اللَّهَ">
+                            أَسْتَغْفِرُ اللَّهَ
+                        </option>
+
+                        <option value="لَا إِلَهَ إِلَّا اللَّهُ">
+                            لَا إِلَهَ إِلَّا اللَّهُ
+                        </option>
+
+                        <option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ">
+                            لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ
+                        </option>
+
+                        <option value="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ">
+                            الصلاة على النبي ﷺ
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="tasbeeh-display">
+
+                    <p id="currentDhikr">
+                        سُبْحَانَ اللَّهِ
+                    </p>
+
+                    <button
+                        id="tasbeehButton"
+                        class="tasbeeh-main-button"
+                        type="button"
+                        aria-label="تسبيح">
+
+                        <span id="tasbeehCount">0</span>
+
+                    </button>
+
+                    <p class="tasbeeh-target-text">
+                        الهدف:
+                        <span id="tasbeehTarget">33</span>
+                    </p>
+
+                </div>
+
+
+                <div class="tasbeeh-settings">
+
+                    <label for="targetInput">
+                        العدد المستهدف
+                    </label>
+
+                    <input
+                        type="number"
+                        id="targetInput"
+                        min="1"
+                        max="100000"
+                        value="33"
+                    >
+
+                </div>
+
+
+                <div class="tasbeeh-buttons">
+
+                    <button
+                        id="resetTasbeeh"
+                        class="tasbeeh-reset-button"
+                        type="button">
+
+                        إعادة التصفير
+
+                    </button>
+
+                </div>
+
+                <p class="tasbeeh-note">
+                    تقبّل الله ذكرك 🤍
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR PAGE -->
+
+        <section class="app-page" id="calendarPage" hidden>
+
+            <div class="section-heading">
+                <h2>إنجازاتي</h2>
+            </div>
+
+            <p class="welcome-description">
+                تابع رحلتك مع الذكر يومًا بعد يوم
+            </p>
+
+            <div class="calendar-placeholder">
+                سنضيف التقويم وتفاصيل إنجازاتك قريبًا بإذن الله.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-navigation">
+
+        <button class="nav-item active" data-page="home">
+            <span>⌂</span>
+            <small>الرئيسية</small>
+        </button>
+
+        <button class="nav-item" data-page="azkar">
+            <span>۞</span>
+            <small>الأذكار</small>
+        </button>
+
+        <button class="nav-item" data-page="tasbeeh">
+            <span>◉</span>
+            <small>المسبحة</small>
+        </button>
+
+        <button class="nav-item" data-page="calendar">
+            <span>▦</span>
+            <small>إنجازاتي</small>
+        </button>
+
+    </nav>
+
+
+    <!-- SUPABASE CONNECTION -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <script src="script.js"></script>
+
+
+    <!-- AUTHENTICATION & CLOUD SYNC -->
+
+    <script src="auth.js"></script>
+
+
+    <!-- SERVICE WORKER REGISTRATION -->
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then((registration) => {
+                        console.log("Sakinah Service Worker registered:", registration.scope);
+                    })
+                    .catch((error) => {
+                        console.error("Service Worker registration failed:", error);
+                    });
+            });
+        }
+    </script>
+
+</body>
+</html>
