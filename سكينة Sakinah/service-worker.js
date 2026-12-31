@@ -4,7 +4,7 @@
    SAKINAH | OFFLINE SERVICE WORKER
 ========================================== */
 
-const CACHE_NAME = "sakinah-v2";
+const CACHE_NAME = "sakinah-v5";
 
 const APP_FILES = [
     "./",
