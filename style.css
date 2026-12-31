@@ -1067,3 +1067,69 @@ select:focus-visible {
     }
 
 }
+/* ==========================================
+   FOLLOW SAKINAH
+========================================== */
+
+.follow-section {
+    margin: 25px 0;
+}
+
+.follow-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.follow-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+}
+
+.follow-card:active {
+    transform: scale(0.98);
+}
+
+.follow-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.follow-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.follow-info strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.follow-info small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.follow-arrow {
+    color: var(--muted);
+    font-size: 20px;
+}

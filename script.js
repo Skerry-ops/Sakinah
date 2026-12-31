@@ -476,9 +476,48 @@ const azkarData = {
             details: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ.",
             source: "سورة آل عمران: 8",
             count: null
+
+        }
+
+        ],
+            duas: [
+        {
+            id: "dua_001",
+            text: "دعاء التيسير",
+            details: "اللهم يسّر لي أمري واشرح لي صدري ووفّقني لما تحب وترضى.",
+            source: "دعاء عام",
+            count: null
+        },
+        {
+            id: "dua_002",
+            text: "دعاء الطمأنينة",
+            details: "اللهم أنزل السكينة على قلبي واملأ نفسي طمأنينة ورضا.",
+            source: "دعاء عام",
+            count: null
+        },
+        {
+            id: "dua_003",
+            text: "دعاء الهداية",
+            details: "اللهم اهدني إلى صراطك المستقيم وثبّت قلبي على طاعتك.",
+            source: "دعاء عام",
+            count: null
+        },
+        {
+            id: "dua_004",
+            text: "دعاء المغفرة",
+            details: "اللهم اغفر لي وارحمني وتب عليّ إنك أنت التواب الرحيم.",
+            source: "دعاء عام",
+            count: null
+        },
+        {
+            id: "dua_005",
+            text: "دعاء البركة",
+            details: "اللهم بارك لي في وقتي وعملي ورزقي وأهلي.",
+            source: "دعاء عام",
+            count: null
         }
     ]
-
+    
 };
 
 
@@ -522,7 +561,10 @@ const collectionInfo = {
         title: "أدعية من القرآن",
         description: "أدعية وردت في كتاب الله."
     },
-
+    duas: {
+        title: "أدعية متنوعة",
+        description: "أدعية جميلة ترافقك في مختلف أوقات يومك."
+    },
     favorites: {
         title: "المفضلة",
         description: "الأذكار التي أضفتها إلى مفضلتك."
@@ -561,6 +603,48 @@ function showMessage(message) {
         toastTimer = null;
     }, 2800);
 }
+const completionMessages = [
+    "تحفة، اللهم بارك! 🌿",
+    "عاش، ما شاء الله حققت الهدف!",
+    "تقبّل الله منك وجعل ذكرك نورًا لقلبك.",
+    "أحسنت، خطوة جميلة في رحلتك مع سكينة.",
+    "بارك الله في وقتك وذكرك.",
+    "ما شاء الله، استمر على الخير.",
+    "ذكرٌ طيب وقلبٌ مطمئن، تقبّل الله منك.",
+    "كل خطوة في الذكر لها أثر جميل.",
+    "زادك الله قربًا وطمأنينة.",
+    "اللهم اجعل لسانك عامرًا بذكرك دائمًا."
+];
+
+const COMPLETION_MESSAGE_KEY = "sakinah_last_completion_message";
+
+function showCompletionMessage(){
+console.log("Random message:", Math.random()); 
+    const savedIndex = localStorage.getItem(COMPLETION_MESSAGE_KEY);
+
+    let lastIndex = savedIndex === null
+        ? -1
+        : Number(savedIndex);
+
+    let randomIndex;
+
+    do {
+        randomIndex = Math.floor(
+            Math.random() * completionMessages.length
+        );
+    } while (
+        completionMessages.length > 1 &&
+        randomIndex === lastIndex
+    );
+
+    localStorage.setItem(
+        COMPLETION_MESSAGE_KEY,
+        String(randomIndex)
+    );
+
+    showMessage(completionMessages[randomIndex]);
+}
+
 
 
 /* ==========================================
@@ -858,7 +942,7 @@ if (azkarList) {
                 previousCount < item.count &&
                 todayProgress[id] === item.count
             ) {
-                showMessage("تقبل الله منك، تم إكمال العدد المحدد");
+               showCompletionMessage(); 
             }
 
             return;
@@ -1092,7 +1176,7 @@ function incrementTasbeeh() {
     updateStats();
 
     if (completed) {
-        showMessage("ما شاء الله، أتممت العدد المحدد. تقبل الله منك");
+        showCompletionMessage();
     }
 }
 
@@ -1918,4 +2002,5 @@ updateStats();
 
 renderTasbeeh();
 
-showPage("home");و
+showPage("home");
+لللل
